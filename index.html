@@ -92,6 +92,24 @@ footer{color:var(--soft);font-size:14px}footer a{color:inherit}
 .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}.pics:empty{display:none}
 .pics figure{margin:0}.pics img{width:100%;height:auto;border-radius:12px;display:block}.pics figcaption{font-size:14px;color:var(--soft);font-weight:600;margin-top:4px}
 .chip.home{border:2px solid rgba(255,255,255,.5)}
+.plans{margin-bottom:28px;scroll-margin-top:12px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#fff;color:#2340ff;font-weight:700;text-decoration:none;margin-bottom:14px}
+.plans .bar{margin-bottom:12px}
+.plans .sub{margin:0 0 14px;color:var(--soft);font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.pc{background:var(--card);color:var(--ink);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;font-weight:400}
+.pc:hover{background:var(--chip)}.pc.on{outline:3px solid var(--acc)}
+.pc b{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:800;line-height:1.1}
+.pc span{font-size:14px;color:var(--soft)}.pc .last{color:var(--acc);font-weight:600}
+.wo{list-style:none;margin:12px 0 0;padding:0}
+.wo li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.wo img,.wo .ni{width:72px;height:48px;object-fit:cover;border-radius:8px;flex:none;background:var(--chip)}
+.wo .tx{flex:1}.wo .tx button{background:none;padding:0;min-height:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600;text-align:left}
+#plan .wo li{border-bottom:1px solid var(--line)}.wo .tx div{color:var(--soft);font-size:14px}
+#plan .wo .ck{flex:none;text-decoration:none;min-height:44px;width:44px;padding:0;background:var(--chip);color:var(--ink);font-size:20px}
+#plan .wo li.done .tx{opacity:.5}#plan .wo li.done .ck{background:var(--acc);color:#fff}
+.wo .num{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;width:20px;flex:none;color:var(--acc)}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pc{padding:12px}.pc b{font-size:19px}.pc span{font-size:13px}}
 [hidden]{display:none!important}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:14px}.map figure{max-width:118px}.hint{margin-top:4px}h1{font-size:32px}.lede{font-size:15px;margin:8px 0 14px}.row span.k{width:100%}header.band{padding-block:18px 20px}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px 10px 12px;gap:6px}.th{width:calc(100% + 20px);margin:-10px -10px 2px}.card h3{font-size:19px}.card p{font-size:13px}.tag{font-size:13px;padding:1px 8px}.tags .tag:nth-child(n+3){display:none}.bar h2{font-size:26px}.bar .act{width:100%}.bar .act button{flex:1;padding:8px 10px}dialog{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0;margin:0}.dh{padding-top:max(22px,env(safe-area-inset-top))}}
@@ -104,6 +122,7 @@ footer{color:var(--soft);font-size:14px}footer a{color:inherit}
   <div>
    <h1>Find your next exercise</h1>
    <p class="lede">Tap a muscle, then open any move for photos, step-by-step form and sets. Set up for a bench, dumbbells and bodyweight; turn off Home gear only to see gym moves too.</p>
+   <a class="go" href="#plansSec">Pick a ready-made workout ↓</a>
    <label class="sr" for="q">Search exercises</label>
    <input id="q" type="search" placeholder="Search, e.g. squat, row, plank" autocomplete="off">
    <div class="row" id="eqRow"><span class="k">Equipment</span></div>
@@ -161,6 +180,11 @@ footer{color:var(--soft);font-size:14px}footer a{color:inherit}
 
 <main class="band">
  <div class="wrap">
+  <section class="plans" id="plansSec" aria-labelledby="plansH">
+   <div class="bar"><h2 id="plansH">Ready-made workouts</h2></div>
+   <p class="sub">Two muscle groups that work well together. Bench, dumbbells and bodyweight only. Pick one and follow it top to bottom.</p>
+   <div class="pgrid" id="plans"></div>
+  </section>
   <div class="bar">
    <h2 id="count">Exercises</h2>
    <div class="act">
@@ -278,6 +302,16 @@ const D=[
 ["Burpee",["quads","chest","core"],["bw"],2,["Stand, then squat and put your hands on the floor.","Jump or step your feet back into a plank.","Do a push-up, or skip it to make it easier.","Jump feet back in, then jump up with arms overhead."],"Find a steady rhythm you can repeat.","Letting the hips sag in the plank.","3 × 8–12"]
 ];
 const IMG={"Push-up":"Pushups","Incline push-up":"Incline_Push-Up","Diamond push-up":"Push-Ups_-_Close_Triceps_Position","Dumbbell bench press":"Dumbbell_Bench_Press","Barbell bench press":"Barbell_Bench_Press_-_Medium_Grip","Dumbbell fly":"Dumbbell_Flyes","Dips":"Dips_-_Triceps_Version","Pull-up":"Pullups","Inverted row":"Inverted_Row","One-arm dumbbell row":"One-Arm_Dumbbell_Row","Barbell bent-over row":"Bent_Over_Barbell_Row","Lat pulldown":"Wide-Grip_Lat_Pulldown","Seated cable row":"Seated_Cable_Rows","Band pull-apart":"Band_Pull_Apart","Superman":"Superman","Deadlift":"Barbell_Deadlift","Dumbbell shoulder press":"Dumbbell_Shoulder_Press","Overhead press":"Standing_Military_Press","Lateral raise":"Side_Lateral_Raise","Face pull":"Face_Pull","Dumbbell curl":"Dumbbell_Bicep_Curl","Hammer curl":"Hammer_Curls","Bench dip":"Bench_Dips","Overhead triceps extension":"Standing_Dumbbell_Triceps_Extension","Triceps pushdown":"Triceps_Pushdown_-_Rope_Attachment","Plank":"Plank","Side plank":"Side_Bridge","Dead bug":"Dead_Bug","Mountain climber":"Mountain_Climbers","Russian twist":"Russian_Twist","Hanging leg raise":"Hanging_Leg_Raise","Pallof press":"Pallof_Press","Bodyweight squat":"Bodyweight_Squat","Goblet squat":"Goblet_Squat","Barbell back squat":"Barbell_Squat","Reverse lunge":"Dumbbell_Rear_Lunge","Bulgarian split squat":"Split_Squat_with_Dumbbells","Step-up":"Dumbbell_Step_Ups","Jump squat":"Freehand_Jump_Squat","Leg press":"Leg_Press","Glute bridge":"Butt_Lift_Bridge","Hip thrust":"Barbell_Hip_Thrust","Romanian deadlift":"Stiff-Legged_Dumbbell_Deadlift","Incline dumbbell press":"Incline_Dumbbell_Press","Decline push-up":"Decline_Push-Up","Dumbbell pullover":"Straight-Arm_Dumbbell_Pullover","Chest-supported dumbbell row":"Dumbbell_Incline_Row","Bent-over dumbbell row":"Bent_Over_Two-Dumbbell_Row","Reverse dumbbell fly":"Reverse_Flyes","Arnold press":"Arnold_Dumbbell_Press","Dumbbell shrug":"Dumbbell_Shrug","Concentration curl":"Concentration_Curls","Incline dumbbell curl":"Incline_Dumbbell_Curl","Dumbbell skull crusher":"Lying_Dumbbell_Tricep_Extension","Triceps kickback":"Tricep_Dumbbell_Kickback","Dumbbell lunge":"Dumbbell_Lunges","Dumbbell sumo squat":"Plie_Dumbbell_Squat","Single-leg glute bridge":"Single_Leg_Glute_Bridge","Glute kickback":"Glute_Kickback","Crunch":"Crunches","Reverse crunch":"Reverse_Crunch","Lying leg raise":"Flat_Bench_Lying_Leg_Raise","Kettlebell swing":"One-Arm_Kettlebell_Swings","Nordic hamstring curl":"Natural_Glute_Ham_Raise","Lying leg curl":"Lying_Leg_Curls","Calf raise":"Standing_Dumbbell_Calf_Raise"};
+// Ready-made workouts: two muscle groups each, home gear only. [exercise name, sets/reps override or ""]
+const PLANS=[
+{id:"ct",n:"Chest + Triceps",m:["chest","triceps"],note:"Pushing day. Presses first while you're fresh, then isolate the triceps.",x:[["Dumbbell bench press","4 × 8–12"],["Incline dumbbell press",""],["Dumbbell fly",""],["Push-up","2 × as many as you can"],["Dumbbell skull crusher",""],["Overhead triceps extension",""]]},
+{id:"bb",n:"Back + Biceps",m:["back","biceps"],note:"Pulling day. Rows build the back, curls finish the arms.",x:[["One-arm dumbbell row","4 × 10 each side"],["Chest-supported dumbbell row",""],["Dumbbell pullover",""],["Dumbbell curl",""],["Hammer curl",""],["Concentration curl",""]]},
+{id:"lg",n:"Quads + Glutes",m:["quads","glutes"],note:"Leg day, front of the legs. Squat first, single-leg work after.",x:[["Goblet squat","4 × 10–12"],["Bulgarian split squat",""],["Step-up",""],["Dumbbell lunge",""],["Glute bridge",""],["Calf raise",""]]},
+{id:"hg",n:"Hamstrings + Glutes",m:["hamstrings","glutes"],note:"Leg day, back of the legs. Hinge first, then bridges and kickbacks.",x:[["Romanian deadlift","4 × 8–12"],["Hip thrust","3 × 10–12"],["Dumbbell sumo squat",""],["Single-leg glute bridge",""],["Glute kickback",""],["Calf raise",""]]},
+{id:"sc",n:"Shoulders + Core",m:["shoulders","core"],note:"Press, raise and fly for all three parts of the shoulder, then abs.",x:[["Dumbbell shoulder press","4 × 8–12"],["Lateral raise",""],["Reverse dumbbell fly",""],["Dumbbell shrug",""],["Plank",""],["Lying leg raise",""],["Russian twist",""]]},
+{id:"cb",n:"Chest + Back",m:["chest","back"],note:"Opposite muscles. Alternate a push and a pull, resting less between them.",x:[["Dumbbell bench press",""],["Bent-over dumbbell row",""],["Incline dumbbell press",""],["Chest-supported dumbbell row",""],["Decline push-up",""],["Dumbbell pullover",""]]},
+{id:"ar",n:"Biceps + Triceps",m:["biceps","triceps"],note:"Arm day. Alternate curls and extensions so one rests while the other works.",x:[["Dumbbell curl",""],["Dumbbell skull crusher",""],["Incline dumbbell curl",""],["Overhead triceps extension",""],["Hammer curl",""],["Triceps kickback",""]]}
+];
 const X=D.map((e,i)=>({id:i,n:e[0],m:e[1],eq:e[2],lv:e[3],steps:e[4],cue:e[5],mis:e[6],dose:e[7],img:IMG[e[0]]}));
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -312,6 +346,22 @@ function render(){
  save();
 }
 
+const BYN=Object.fromEntries(X.map(e=>[e.n,e]));
+PLANS.forEach(p=>p.x.forEach(([n])=>{if(!BYN[n])console.error("Plan exercise missing:",n)}));
+let DONE=store.get("done",{}),curP=null,ticks=new Set();
+const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?"today":d===1?"yesterday":d+" days ago"};
+function renderPlans(){
+ $("plans").innerHTML=PLANS.map(p=>`<button type="button" class="pc${curP===p.id?" on":""}" data-plan="${p.id}"><b>${p.n}</b><span>${p.x.length} exercises · about ${p.x.length*7} min</span>${DONE[p.id]?`<span class="last">Last done ${ago(DONE[p.id])}</span>`:""}</button>`).join("");
+}
+function showPlan(id,keep){
+ const p=PLANS.find(q=>q.id===id);if(!p)return;
+ if(curP!==id)ticks=new Set();curP=id;renderPlans();
+ const items=p.x.map(([n,d])=>[BYN[n],d]).filter(a=>a[0]);
+ $("plan").innerHTML=`<h3>${p.n}</h3><p class="dose" style="margin:0">${esc(p.note)} Warm up 5 minutes first. Rest 60–90 seconds between sets. Tap a name for photos and form; tap ✓ when you finish an exercise.</p><ol class="wo">${items.map(([e,d],i)=>`<li class="${ticks.has(i)?"done":""}"><span class="num">${i+1}</span>${e.img?`<img src="img/${e.img}_1.jpg" alt="" loading="lazy" width="72" height="48">`:'<span class="ni"></span>'}<div class="tx"><button type="button" data-id="${e.id}">${esc(e.n)}</button><div>${esc(d||e.dose)} · ${e.eq.filter(x=>HOME.includes(x)).map(x=>EQ[x]).join(" or ")}</div></div><button type="button" class="ck" data-tick="${i}" aria-label="Mark ${esc(e.n)} done" aria-pressed="${ticks.has(i)}">✓</button></li>`).join("")}</ol><div class="row"><button class="pri" type="button" id="pdone">Finish workout</button><button class="sec" type="button" id="hide">Hide</button></div>`;
+ $("plan").classList.add("show");if(!keep)$("plan").scrollIntoView({block:"start",behavior:"smooth"});
+}
+
+function showPlanKeep(){showPlan(curP,true)}
 let cur=null;
 function open(id){
  const e=X[id];cur=e;
@@ -346,8 +396,11 @@ document.addEventListener("click",ev=>{
  else if(t.dataset.eq){S.eq=tog(S.eq,t.dataset.eq);render()}
  else if(t.dataset.lv){S.lv=tog(S.lv,t.dataset.lv);render()}
  else if(t.dataset.id){open(+t.dataset.id)}
- else if(t.id==="gen"||t.id==="again")plan();
- else if(t.id==="hide")$("plan").classList.remove("show");
+ else if(t.dataset.plan){showPlan(t.dataset.plan)}
+ else if(t.dataset.tick){const i=+t.dataset.tick;ticks.has(i)?ticks.delete(i):ticks.add(i);showPlanKeep()}
+ else if(t.id==="pdone"&&curP){DONE[curP]=Date.now();store.set("done",DONE);t.textContent="Done! Nice work";renderPlans()}
+ else if(t.id==="gen"||t.id==="again"){curP=null;renderPlans();plan()}
+ else if(t.id==="hide"){$("plan").classList.remove("show");curP=null;renderPlans()}
  else if(t.id==="home"){S.home=!S.home;if(S.home)S.eq=S.eq.filter(x=>HOME.includes(x));render()}
  else if(t.id==="favs"){S.fav=!S.fav;render()}
  else if(t.id==="clear"){S={mus:[],eq:[],lv:[],q:"",fav:false,home:S.home};$("q").value="";render()}
@@ -358,6 +411,7 @@ document.addEventListener("keydown",ev=>{const g=ev.target.closest&&ev.target.cl
 $("dlg").addEventListener("click",ev=>{if(ev.target===$("dlg"))$("dlg").close()});
 $("q").addEventListener("input",()=>{S.q=$("q").value;render()});
 addEventListener("claude:export",e=>e.detail.setRows("#list",X.map(x=>({Exercise:x.n,Muscles:x.m.map(m=>MUS[m]).join(", "),Equipment:x.eq.map(q=>EQ[q]).join(", "),Level:LV[x.lv],"How to":x.steps.join(" "),Cue:x.cue,"Common mistake":x.mis,"Sets and reps":x.dose,Saved:FAV.has(x.n)?"Yes":""}))));
+renderPlans();
 render();
 }
 </script>

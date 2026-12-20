@@ -57,7 +57,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tag.p{color:var(--acc);font-weight:600}
 .card p{margin:0;font-size:15px;color:var(--soft)}
 .star{color:var(--acc);font-weight:600;font-size:14px}
-.jump{display:flex;gap:8px;margin:0 0 18px;padding-bottom:4px}
+.jump{display:flex;gap:8px;margin:0 0 18px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.jump::-webkit-scrollbar{display:none}
 .jump a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .jump span,.gh span{color:var(--soft);font-weight:500}
 .grp{margin-bottom:28px;scroll-margin-top:16px}
@@ -110,9 +110,15 @@ footer{color:var(--soft);font-size:14px}footer a{color:inherit}
 #plan .wo li.done .tx{opacity:.5}#plan .wo li.done .ck{background:var(--acc);color:#fff}
 .wo .num{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;width:20px;flex:none;color:var(--acc)}
 @media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pc{padding:12px}.pc b{font-size:19px}.pc span{font-size:13px}}
+.dtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:var(--hero);color:#fff;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));box-shadow:0 1px 0 rgba(255,255,255,.15)}
+.dtop button{background:rgba(255,255,255,.18);color:#fff;min-height:44px;padding:8px 16px;flex:none}
+.dtop span{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s}
+.dtop.sc span{opacity:1}
+dialog{overscroll-behavior:contain}
+body.lock{overflow:hidden}
 [hidden]{display:none!important}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:14px}.map figure{max-width:118px}.hint{margin-top:4px}h1{font-size:32px}.lede{font-size:15px;margin:8px 0 14px}.row span.k{width:100%}header.band{padding-block:18px 20px}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px 10px 12px;gap:6px}.th{width:calc(100% + 20px);margin:-10px -10px 2px}.card h3{font-size:19px}.card p{font-size:13px}.tag{font-size:13px;padding:1px 8px}.tags .tag:nth-child(n+3){display:none}.bar h2{font-size:26px}.bar .act{width:100%}.bar .act button{flex:1;padding:8px 10px}dialog{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0;margin:0}.dh{padding-top:max(22px,env(safe-area-inset-top))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px 10px 12px;gap:6px}.th{width:calc(100% + 20px);margin:-10px -10px 2px}.card h3{font-size:19px}.card p{font-size:13px}.tag{font-size:13px;padding:1px 8px}.tags .tag:nth-child(n+3){display:none}.bar h2{font-size:26px}.bar .act{width:100%}.bar .act button{flex:1;padding:8px 10px}dialog{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0;margin:0;inset:0}.dh{padding-top:10px}.pics{margin-left:-22px;margin-right:-22px;gap:4px}.pics img{border-radius:0}.pics figcaption{padding:0 12px}.dact{position:sticky;bottom:0;background:var(--bg);padding:12px 0 max(12px,env(safe-area-inset-bottom));margin-bottom:-24px}.dact>*{flex:1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -202,8 +208,8 @@ footer{color:var(--soft);font-size:14px}footer a{color:inherit}
 <footer class="band"><div class="wrap">General fitness guidance, not medical advice. Warm up first, start lighter than you think, and stop if something hurts sharply. Your saved list stays in this browser. Photos and muscle data from the public-domain <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">Free Exercise DB</a>; a few photos show a close variation of the move. "Main" is the muscle doing most of the work; "also works" are helpers. For deeper anatomy, see <a href="https://exrx.net/Lists/Directory" target="_blank" rel="noopener">ExRx.net</a>.</div></footer>
 
 <dialog id="dlg" aria-labelledby="dTitle">
- <div class="dh" style="position:relative">
-  <button class="x" id="dx" type="button" aria-label="Close">✕</button>
+ <div class="dtop"><button id="dx" type="button" aria-label="Close and go back">← Back</button><span id="dTopT" aria-hidden="true"></span></div>
+ <div class="dh">
   <div class="tags" id="dTags"></div>
   <h2 id="dTitle"></h2>
   <div class="tags" id="dMeta"></div>
@@ -375,8 +381,11 @@ function open(id){
  $("dCue").textContent=e.cue;$("dMis").textContent=e.mis;$("dDose").textContent=e.dose;
  $("dVid").href="https://www.youtube.com/results?search_query="+encodeURIComponent(e.n+" exercise proper form");
  $("dFav").textContent=FAV.has(e.n)?"Remove from my list":"Save to my list";
- $("dlg").showModal();
+ $("dTopT").textContent=e.n;$("dlg").scrollTop=0;$("dlg").querySelector(".dtop").classList.remove("sc");
+ if(!$("dlg").open){$("dlg").showModal();document.body.classList.add("lock");if(!(history.state&&history.state.dlg))history.pushState({dlg:1},"")}
 }
+function closeDlg(){if(history.state&&history.state.dlg)history.back();else if($("dlg").open)$("dlg").close()}
+addEventListener("popstate",()=>{if($("dlg").open)$("dlg").close()});
 
 function plan(){
  let pool=X.filter(e=>okHome(e)&&(!S.mus.length||e.m.some(x=>S.mus.includes(x)))&&(!S.eq.length||e.eq.some(x=>S.eq.includes(x)))&&(!S.lv.length||S.lv.includes(String(e.lv))));
@@ -404,11 +413,14 @@ document.addEventListener("click",ev=>{
  else if(t.id==="home"){S.home=!S.home;if(S.home)S.eq=S.eq.filter(x=>HOME.includes(x));render()}
  else if(t.id==="favs"){S.fav=!S.fav;render()}
  else if(t.id==="clear"){S={mus:[],eq:[],lv:[],q:"",fav:false,home:S.home};$("q").value="";render()}
- else if(t.id==="dx")$("dlg").close();
+ else if(t.id==="dx")closeDlg();
  else if(t.id==="dFav"&&cur){FAV.has(cur.n)?FAV.delete(cur.n):FAV.add(cur.n);$("dFav").textContent=FAV.has(cur.n)?"Remove from my list":"Save to my list";render()}
 });
 document.addEventListener("keydown",ev=>{const g=ev.target.closest&&ev.target.closest("[data-m]");if(g&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();S.mus=tog(S.mus,g.dataset.m);render()}});
-$("dlg").addEventListener("click",ev=>{if(ev.target===$("dlg"))$("dlg").close()});
+$("dlg").addEventListener("click",ev=>{if(ev.target===$("dlg"))closeDlg()});
+$("dlg").addEventListener("close",()=>{document.body.classList.remove("lock");if(history.state&&history.state.dlg)history.back()});
+$("dlg").addEventListener("cancel",ev=>{ev.preventDefault();closeDlg()});
+$("dlg").addEventListener("scroll",()=>$("dlg").querySelector(".dtop").classList.toggle("sc",$("dlg").scrollTop>90),{passive:true});
 $("q").addEventListener("input",()=>{S.q=$("q").value;render()});
 addEventListener("claude:export",e=>e.detail.setRows("#list",X.map(x=>({Exercise:x.n,Muscles:x.m.map(m=>MUS[m]).join(", "),Equipment:x.eq.map(q=>EQ[q]).join(", "),Level:LV[x.lv],"How to":x.steps.join(" "),Cue:x.cue,"Common mistake":x.mis,"Sets and reps":x.dose,Saved:FAV.has(x.n)?"Yes":""}))));
 renderPlans();
